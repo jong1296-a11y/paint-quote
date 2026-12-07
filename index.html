@@ -1357,6 +1357,7 @@ function normQuote(q){
       o.colorName = it.colorName || '';
       o.colorCode = it.colorCode || '';
       o.colorBrand = it.colorBrand || '';
+      if (it.colorAuto) o.colorAuto = true;
     }
     return o;
   });
@@ -1759,7 +1760,7 @@ function openColorSheet(editId, assignItemId){
     }
     if (assignItemId){
       var it = findItem(assignItemId);
-      if (it){ it.colorId = saved.id; it.colorName = saved.name; it.colorCode = saved.code; it.colorHex = saved.hex; it.colorBrand = saved.brand; }
+      if (it){ it.colorId = saved.id; it.colorName = saved.name; it.colorCode = saved.code; it.colorHex = saved.hex; it.colorBrand = saved.brand; it.colorAuto = false; }
     }
     save(); closeSheet(wrap); renderColors(); renderItems();
     toast(isEdit ? '컬러를 수정했습니다' : nm + josa(nm, '을', '를') + ' 담았습니다');
@@ -1807,7 +1808,7 @@ function openColorPick(itemId){
     var c = null;
     db.draft.colors.forEach(function(x){ if (x.id === b.dataset.colorOpt) c = x; });
     if (!c) return;
-    it.colorId = c.id; it.colorName = c.name; it.colorCode = c.code; it.colorHex = c.hex; it.colorBrand = c.brand || '';
+    it.colorId = c.id; it.colorName = c.name; it.colorCode = c.code; it.colorHex = c.hex; it.colorBrand = c.brand || ''; it.colorAuto = false;
     save(); closeSheet(wrap); renderItems();
     toast(pantoneName(c) + ' 색상을 연결했습니다');
   });
@@ -2047,11 +2048,12 @@ function pickSwatch(id, assignItem){
     }
     db.draft.colors.push(cloneColor(c));
   }
-  /* 색을 아직 지정하지 않은 첫 페인트 자재(또는 지정한 자재)에 연결해 바로 반영한다 */
+  /* 색을 지정하지 않았거나, 컬러표에서 자동으로 연결한 페인트 자재에 바로 반영한다 */
   var target = assigned;
-  if (!target) db.draft.items.forEach(function(it){ if (!target && it.cat === 'paint' && !it.colorId) target = it; });
+  if (!target) db.draft.items.forEach(function(it){ if (!target && it.cat === 'paint' && (!it.colorId || it.colorAuto)) target = it; });
   if (target){
     target.colorId = c.id; target.colorName = c.name; target.colorCode = c.code; target.colorHex = c.hex; target.colorBrand = c.brand || '';
+    target.colorAuto = !assigned;
   }
   save(); renderColors(); renderItems(); syncSwatchPressed();
   toast((c.name && c.name !== c.code ? c.name : colorLabel(c)) + (assigned ? ' 색으로 연결했습니다' : ' 담았습니다'));
