@@ -1,7 +1,7 @@
 {
   "name": "PAINT CALC · 페인트 견적 계산기",
   "short_name": "페인트 견적",
-  "description": "면적과 자재, 팬톤 컬러로 페인트 수량과 예상 비용을 계산하는 견적 앱",
+  "description": "면적과 자재, KCC·노루·삼화·벤자민무어 공식 컬러 7,791색으로 페인트 수량과 예상 비용을 계산하는 견적 앱",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",

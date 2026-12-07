@@ -1,9 +1,11 @@
-/* Service worker for PAINT CALC · 페인트 견적 계산기 — offline-first shell */
-const CACHE = 'paint-quote-pwa-v1';
+/* Service worker for PAINT CALC · 페인트 견적 계산기 — offline-first shell
+   v2: 회사별 공식 컬러표(brand-colors.json) 포함, 이전 캐시(paint-quote-pwa-v1) 무효화 */
+const CACHE = 'paint-quote-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './brand-colors.json',
   './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png'
