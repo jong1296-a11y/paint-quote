@@ -1373,7 +1373,14 @@ function load(){
     if (!Array.isArray(d.pricebook)) d.pricebook = base.pricebook;
     if (!Array.isArray(d.saved)) d.saved = [];
     if (!Array.isArray(d.companies)) d.companies = [];
-    return {v:1, pricebook:d.pricebook, draft:normQuote(d.draft), saved:d.saved.map(normQuote), companies:d.companies.filter(function(c){ return typeof c === 'string' && c; })};
+    var draft = normQuote(d.draft);
+    var saved = d.saved.map(normQuote);
+    var comps = d.companies.filter(function(c){ return typeof c === 'string' && c; });
+    [draft].concat(saved).forEach(function(q){
+      var c = q.company;
+      if (c && c !== '전체' && COMPANY_BASE.indexOf(c) < 0 && comps.indexOf(c) < 0) comps.push(c);
+    });
+    return {v:1, pricebook:d.pricebook, draft:draft, saved:saved, companies:comps};
   }catch(e){
     return base;
   }
