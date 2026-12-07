@@ -1,6 +1,6 @@
 /* Service worker for PAINT CALC · 페인트 견적 계산기 — offline-first shell
    v2: 회사별 공식 컬러표(brand-colors.json) 포함, 이전 캐시(paint-quote-pwa-v1) 무효화
-   build 2026-12-07c — 직접 추가한 회사도 저장 견적에서 복원 */
+   build 2026-12-07d — 직접 추가한 회사도 컬러 브랜드로 선택 가능 */
 const CACHE = 'paint-quote-pwa-v2';
 const ASSETS = [
   './',

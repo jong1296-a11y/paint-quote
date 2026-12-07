@@ -1702,7 +1702,7 @@ function openColorSheet(editId, assignItemId){
   var isEdit = !!target;
   if (!isEdit && db.draft.colors.length >= MAX_COLORS){ toast('컬러는 최대 ' + MAX_COLORS + '개까지 담을 수 있습니다'); return; }
   var v = target ? cloneColor(target) : {name:'', code:'', hex:'#7C93C9', brand:'팬톤'};
-  var brandOpts = ['팬톤'].concat(COMPANY_BASE).concat(['직접']);
+  var brandOpts = ['팬톤'].concat(companyList()).concat(['직접']);
   var bsel = (v.brand && brandOpts.indexOf(v.brand) >= 0) ? v.brand : (v.brand ? '직접' : '팬톤');
   var banner = isEdit ? '' :
     '<button type="button" class="swatch-open" data-open-swatch>' +
